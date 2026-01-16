@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Products</title>
+
+<link rel="stylesheet" href="products.css">
+<link rel="stylesheet"
+ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 30px;
+  border-bottom:1px solid #ddd;
+}
+
+.nav-left{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.logo{
+  width:40px;
+}
+
+.brand{
+  font-weight:700;
+  font-size:18px;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:22px;
+  font-size:14px;
+}
+
+.nav-links li{
+  cursor:pointer;
+}
+
+.nav-links .active{
+  color:#2f80ff;
+  font-weight:600;
+}
+
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.search-box{
+  display:flex;
+  align-items:center;
+  border:1px solid #ccc;
+  padding:5px 8px;
+  border-radius:6px;
+}
+
+.search-box input{
+  border:none;
+  outline:none;
+  font-size:13px;
+}
+
+.icon{
+  font-size:18px;
+  cursor:pointer;
+}
+
+.profile{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+}
+
+/* ===== CATEGORY TOP IMAGES ===== */
+.category-images{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  padding:20px 30px;
+}
+
+.cat-img img{
+  width:100%;
+  border-radius:12px;
+  object-fit:cover;
+}
+
+/* ===== CATEGORIES ===== */
+.categories-title{
+  text-align:center;
+  font-size:22px;
+  font-weight:700;
+  margin:20px 0;
+}
+
+/* Filter */
+.filter{
+  margin:0 30px 20px;
+  font-size:14px;
+}
+/* Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 20px;
+}
+
+/* Card */
+.product-card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+/* Top row */
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+/* 25% black bold */
+.offer {
+  font-weight: 700;
+  color: #000;
+}
+
+/* Image */
+.product-img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  margin: 15px 0;
+}
+
+/* Price */
+.price {
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+/* Buy row */
+.buy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.buy-row button {
+  background: #2f80ff;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* User images */
+.users {
+  display: flex;
+}
+
+.users img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  margin-left: -6px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .nav-links{
+    display:none;
+  }
+  .category-images{
+    grid-template-columns:1fr;
+  }
+} 
+/* FOOTER */
+.footer {
+  background: #1e88e5;
+  color: white;
+  padding: 40px 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.footer a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.footer h4 {
+  margin-bottom: 10px;
+}
+
+.footer-logo {
+  width: 60px;
+}
+
+.footer p {
+  font-size: 14px;
+}
+
+.copyright {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+}   
+</style>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+
+  <div class="nav-left">
+    <img src="images/logo.png" class="logo">
+    <span class="brand">Airnew</span>
+  </div>
+
+  <ul class="nav-links">
+    <li class="active">Home</li>
+    <li>Products</li>
+    <li>Gallery</li>
+    <li>Blogs</li>
+    <li>Contact us</li>
+    <li>About us</li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="search-box">
+      <input type="text" placeholder="Search">
+      <i class="fa fa-search"></i>
+    </div>
+
+    <i class="fa-regular fa-heart icon"></i>
+    <i class="fa fa-cart-shopping icon"></i>
+    <i class="fa-regular fa-bell icon"></i>
+
+    <img src="images/profile.jpg" class="profile">
+  </div>
+
+</header>
+
+<!-- ===== CATEGORIES TOP IMAGES ===== -->
+<section class="category-images">
+
+  <div class="cat-img">
+    <img src="images/categories 1.png">
+  </div>
+
+  <div class="cat-img">
+    <img src="images/categories 2.png">
+  </div>
+
+</section>
+
+<!-- ===== CATEGORIES TITLE ===== -->
+<h2 class="categories-title">categories</h2>
+
+<!-- Filter -->
+<div class="filter">
+  Filter section <i class="fa fa-chevron-down"></i>
+</div>
+<!-- Products -->
+  <section class="products-grid">
+
+    <!-- CARD 1 -->
+    <div class="product-card">
+      <div class="card-top">
+        <p><span class="offer">25%</span> Big Offer Coming Soon</p>
+        <i class="fa-regular fa-heart"></i>
+      </div>
+
+      <img src="images/generation.png" class="product-img">
+
+      <h4>Airpod 3rd Generation</h4>
+      <p class="price">$43</p>
+
+      <div class="buy-row">
+        <i class="fa fa-cart-shopping"></i>
+        <button>Buy Now</button>
+        <div class="users">
+          <img src="images/1.jpg">
+          <img src="images/2.jpg">
+          <img src="images/3.jpg">
+          <img src="images/4.jpg">
+        </div>
+      </div>
+    </div>
+
+    <!-- COPY SAME CARD -->
+    <!-- CARD 2 -->
+    <div class="product-card">
+      <div class="card-top">
+        <p><span class="offer">25%</span> Big Offer Coming Soon</p>
+        <i class="fa-regular fa-heart"></i>
+      </div>
+      <img src="images/high quality.png" class="product-img">
+      <h4>Airpod Max</h4>
+      <p class="price">$35</p>
+      <div class="buy-row">
+        <i class="fa fa-cart-shopping"></i>
+        <button>Buy Now</button>
+        <div class="users">
+         <img src="images/1.jpg">
+          <img src="images/2.jpg">
+          <img src="images/3.jpg">
+          <img src="images/4.jpg"> 
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="product-card">
+      <div class="card-top">
+        <p><span class="offer">25%</span> Big Offer Coming Soon</p>
+        <i class="fa-regular fa-heart"></i>
+      </div>
+      <img src="images/max pro.png" class="product-img">
+      <h4>Airpod Max Pro</h4>
+      <p class="price">$50</p>
+      <div class="buy-row">
+        <i class="fa fa-cart-shopping"></i>
+        <button>Buy Now</button>
+        <div class="users">
+          <img src="images/1.jpg">
+          <img src="images/2.jpg">
+          <img src="images/3.jpg">
+          <img src="images/4.jpg"> 
+        </div>
+      </div>
+    </div>
+      <div class="product-card">
+      <div class="card-top">
+        <p><span class="offer">25%</span> Big Offer Coming Soon</p>
+        <i class="fa-regular fa-heart"></i>
+      </div>
+
+      <img src="images/airpad generation.png" class="product-img">
+
+      <h4>Airpod 3rd Generation</h4>
+      <p class="price">$43</p>
+
+      <div class="buy-row">
+        <i class="fa fa-cart-shopping"></i>
+        <button>Buy Now</button>
+        <div class="users">
+          <img src="images/1.jpg">
+          <img src="images/2.jpg">
+          <img src="images/3.jpg">
+          <img src="images/4.jpg">
+        </div>
+      </div>
+    </div>
+
+    <!-- COPY SAME CARD -->
+    <!-- CARD 2 -->
+    <div class="product-card">
+      <div class="card-top">
+        <p><span class="offer">25%</span> Big Offer Coming Soon</p>
+        <i class="fa-regular fa-heart"></i>
+      </div>
+      <img src="images/airpad max.png" class="product-img">
+      <h4>Airpod Max</h4>
+      <p class="price">$35</p>
+      <div class="buy-row">
+        <i class="fa fa-cart-shopping"></i>
+        <button>Buy Now</button>
+        <div class="users">
+         <img src="images/1.jpg">
+          <img src="images/2.jpg">
+          <img src="images/3.jpg">
+          <img src="images/4.jpg"> 
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="product-card">
+      <div class="card-top">
+        <p><span class="offer">25%</span> Big Offer Coming Soon</p>
+        <i class="fa-regular fa-heart"></i>
+      </div>
+      <img src="images/airpad max pro.png" class="product-img">
+      <h4>Airpod Max Pro</h4>
+      <p class="price">$50</p>
+      <div class="buy-row">
+        <i class="fa fa-cart-shopping"></i>
+        <button>Buy Now</button>
+        <div class="users">
+          <img src="images/1.jpg">
+          <img src="images/2.jpg">
+          <img src="images/3.jpg">
+          <img src="images/4.jpg"> 
+        </div>
+      </div>
+    </div>
+     <div class="product-card">
+      <div class="card-top">
+        <p><span class="offer">25%</span> Big Offer Coming Soon</p>
+        <i class="fa-regular fa-heart"></i>
+      </div>
+
+      <img src="images/3rd.png" class="product-img">
+
+      <h4>Airpod 3rd Generation</h4>
+      <p class="price">$43</p>
+
+      <div class="buy-row">
+        <i class="fa fa-cart-shopping"></i>
+        <button>Buy Now</button>
+        <div class="users">
+          <img src="images/1.jpg">
+          <img src="images/2.jpg">
+          <img src="images/3.jpg">
+          <img src="images/4.jpg">
+        </div>
+      </div>
+    </div>
+
+    <!-- COPY SAME CARD -->
+    <!-- CARD 2 -->
+    <div class="product-card">
+      <div class="card-top">
+        <p><span class="offer">25%</span> Big Offer Coming Soon</p>
+        <i class="fa-regular fa-heart"></i>
+      </div>
+      <img src="images/air pots.png" class="product-img">
+      <h4>Airpod Max</h4>
+      <p class="price">$35</p>
+      <div class="buy-row">
+        <i class="fa fa-cart-shopping"></i>
+        <button>Buy Now</button>
+        <div class="users">
+         <img src="images/1.jpg">
+          <img src="images/2.jpg">
+          <img src="images/3.jpg">
+          <img src="images/4.jpg"> 
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="product-card">
+      <div class="card-top">
+        <p><span class="offer">25%</span> Big Offer Coming Soon</p>
+        <i class="fa-regular fa-heart"></i>
+      </div>
+      <img src="images/ear.png" class="product-img">
+      <h4>Airpod Max Pro</h4>
+      <p class="price">$50</p>
+      <div class="buy-row">
+        <i class="fa fa-cart-shopping"></i>
+        <button>Buy Now</button>
+        <div class="users">
+          <img src="images/1.jpg">
+          <img src="images/2.jpg">
+          <img src="images/3.jpg">
+          <img src="images/4.jpg"> 
+        </div>
+      </div>
+    </div>
+  </section>
+<footer class="footer">
+  <div class="footer-grid">
+
+    <div>
+      <img src="images/logo.png" class="footer-logo">
+      <p>Airnew</p>
+    </div>
+
+    <div>
+      <h4>Customer service</h4>
+      <a href="#">My Account</a>
+      <a href="#">Checkup</a>
+      <a href="#">FAQ</a>
+      <a href="#">Return</a>
+    </div>
+
+    <div>
+      <h4>Company</h4>
+      <a href="#">About us</a>
+      <a href="#">Blogs</a>
+      <a href="#">Contact us</a>
+      <a href="#">Policy</a>
+    </div>
+
+    <div>
+      <h4>Our information</h4>
+      <a href="#">Privacy</a>
+      <a href="#">Terms & Condition</a>
+      <a href="#">Customer Feedback</a>
+    </div>
+
+    <div>
+      <p><b>Mobile:</b> 123-456-789</p>
+      <p><b>Email:</b> airnew@gmail.com</p>
+      <p><b>Address:</b> 12, North City - 001</p>
+    </div>
+
+  </div>
+
+  <p class="copyright">
+    © 2025 airnew. All rights reserved.
+  </p>
+</footer>
+</body>
+</html>

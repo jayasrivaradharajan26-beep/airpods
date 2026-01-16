@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Airnew – Payment Section</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+body{
+  background:#f5f5f5;
+}
+
+/* ===== HEADER ===== */
+header{
+  background:#fff;
+  padding:15px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.logo img{width:50px}
+nav a{
+  margin:0 12px;
+  text-decoration:none;
+  color:#333;
+}
+.search{
+  position:relative;
+}
+.search input{
+  padding:6px 10px;
+  border:1px solid #ccc;
+}
+.search i{
+  position:absolute;
+  right:8px;
+  top:7px;
+}
+.icons i{
+  margin-left:15px;
+}
+
+/* ===== PAYMENT SECTION ===== */
+.container{
+  padding:40px;
+}
+.section-title{
+  text-align:center;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+
+.payment-box{
+  background:#fff;
+  padding:20px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:20px;
+  border-radius:6px;
+  align-items:center;
+}
+
+.product-img img{
+  width:100%;
+  border-radius:6px;
+}
+
+.product-details p{
+  margin:8px 0;
+}
+.price{
+  color:green;
+  font-weight:bold;
+}
+
+/* ===== ORDER SUMMARY ===== */
+.summary{
+  border:1px solid #ccc;
+  padding:15px;
+  border-radius:6px;
+}
+.summary h4{
+  margin-bottom:10px;
+}
+.summary div{
+  display:flex;
+  justify-content:space-between;
+  margin:6px 0;
+}
+.total{
+  color:green;
+  font-weight:bold;
+}
+
+/* ===== PAYMENT DROPDOWN ===== */
+.payment-drop{
+  text-align:center;
+  margin:30px 0;
+  font-weight:bold;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#1e88e5;
+  color:#fff;
+  padding:30px 40px;
+  margin-top:40px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+footer a{
+  color:#fff;
+  text-decoration:none;
+  display:block;
+  margin:5px 0;
+}
+.footer-bottom{
+  text-align:center;
+  margin-top:20px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="images/logo.png">
+    <b>Airnew</b>
+  </div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+    <a href="#">Gallery</a>
+    <a href="#">Blogs</a>
+    <a href="#">Contact us</a>
+    <a href="#">About us</a>
+  </nav>
+
+  <div class="search">
+    <input type="text" placeholder="Search">
+    <i class="fa fa-search"></i>
+  </div>
+
+  <div class="icons">
+    <i class="fa fa-heart"></i>
+    <i class="fa fa-cart-shopping"></i>
+    <i class="fa fa-bell"></i>
+  </div>
+</header>
+
+<div class="container">
+  <div class="section-title">Payment Section</div>
+
+  <div class="payment-box">
+    <!-- PRODUCT IMAGE -->
+    <div class="product-img">
+      <img src="images/earband.png">
+    </div>
+
+    <!-- PRODUCT DETAILS -->
+    <div class="product-details">
+      <p><b>Product</b></p>
+      <p>Airpod Pro Earband</p>
+
+      <p><b>Date</b></p>
+      <p>22 August 2025</p>
+
+      <p><b>Price</b></p>
+      <p class="price">$29</p>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="summary">
+      <h4>Order Summary</h4>
+      <div><span>Items</span><span>1</span></div>
+      <div><span>Subtotal</span><span>$31</span></div>
+      <div><span>Shipping</span><span>$0.00</span></div>
+      <div><span>Taxes</span><span>$0.00</span></div>
+      <div><span>Coupon Discount</span><span>$2.00</span></div>
+      <div class="total"><span>Total</span><span>$29</span></div>
+    </div>
+  </div>
+
+  <div class="payment-drop">
+    Payment <i class="fa fa-angle-down"></i>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <b>Customer service</b>
+      <a>My Account</a>
+      <a>Checkout</a>
+      <a>FAQ</a>
+      <a>Return</a>
+    </div>
+    <div>
+      <b>Company</b>
+      <a>About us</a>
+      <a>Blogs</a>
+      <a>Contact us</a>
+      <a>Policy</a>
+    </div>
+    <div>
+      <b>Our information</b>
+      <a>Privacy</a>
+      <a>Terms & Condition</a>
+      <a>Customer Feedback</a>
+    </div>
+    <div>
+      <b>Contact</b>
+      <p>Mobile: 123-456-789</p>
+      <p>Email: airnew@gmail.com</p>
+      <p>Address: 12, north city-001</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 airnew.co. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
